@@ -1,0 +1,2 @@
+# Unified-Robustness-and-Out-of-Distribution-Performance-Index-UROPI-
+We're building UROPI — a robustness evaluation framework that exposes the tradeoffs current leaderboards hide. Rather than claiming a single "right" robustness score, we'll show empirically that model rankings flip across deployment priorities, and we'll validate our framework by predicting performance on held-out distribution shifts.
