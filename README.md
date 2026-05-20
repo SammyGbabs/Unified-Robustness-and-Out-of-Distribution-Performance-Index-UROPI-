@@ -1,2 +1,28 @@
 # Unified-Robustness-and-Out-of-Distribution-Performance-Index-UROPI-
-We're building UROPI — a robustness evaluation framework that exposes the tradeoffs current leaderboards hide. Rather than claiming a single "right" robustness score, we'll show empirically that model rankings flip across deployment priorities, and we'll validate our framework by predicting performance on held-out distribution shifts.
+We're building UROPI - a robustness evaluation framework that exposes the tradeoffs current leaderboards hide. Rather than claiming a single "right" robustness score, we'll show empirically that model rankings flip across deployment priorities, and we'll validate our framework by predicting performance on held-out distribution shifts.
+
+### Setup
+
+### Prerequisites
+- Conda ([install Miniconda](https://docs.conda.io/en/latest/miniconda.html))
+  - Windows: download the `.exe` installer
+  - Mac: download the `.pkg` installer
+  - Linux: download the `.sh` installer
+
+### Installation
+
+```bash
+# Clone the repo
+git clone the repo
+cd UROPI
+
+# Create and activate the environment
+conda env create -f environment.yml
+
+# Activate
+conda activate uropi
+
+### Verify your setup
+
+python scripts/hello_world.py
+```
