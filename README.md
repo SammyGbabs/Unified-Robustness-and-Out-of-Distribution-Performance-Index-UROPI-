@@ -21,14 +21,26 @@ conda env create -f environment.yml
 
 # Activate
 conda activate uropi
+```
 
 ### Verify your setup
 
+```bash
 python scripts/hello_world.py
 
 # Download CIFAR-10-C (optional)
 # This will be downloaded automatically the first time you run the evaluation script.
 python scripts/evaluate_cifar10c_loader.py --data-root ./data
+```
+
+### Running Tests
+
+```bash
+# Run the full test suite
+pytest -q
+
+# Run only the UROPI metric and attack tests
+pytest tests/test_ece.py tests/test_mce.py tests/test_autoattack.py -q
 ```
 
 ### Data Downloads

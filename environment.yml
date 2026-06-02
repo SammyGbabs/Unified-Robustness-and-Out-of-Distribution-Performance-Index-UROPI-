@@ -17,5 +17,6 @@ dependencies:
   - setuptools
   - pip
   - autoattack
+  - torchmetrics
   - pip:
     - robustbench
