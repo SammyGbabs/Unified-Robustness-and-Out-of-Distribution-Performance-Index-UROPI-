@@ -6,6 +6,7 @@ channels:
 dependencies:
   - python=3.10
   - pytorch
+  - pytest
   - torchvision
   - cudatoolkit=11.8
   - scikit-learn
@@ -13,6 +14,8 @@ dependencies:
   - pandas
   - matplotlib
   - jupyter
+  - setuptools
   - pip
+  - autoattack
   - pip:
     - robustbench

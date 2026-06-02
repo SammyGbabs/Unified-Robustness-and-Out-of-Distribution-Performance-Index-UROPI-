@@ -25,4 +25,12 @@ conda activate uropi
 ### Verify your setup
 
 python scripts/hello_world.py
+
+# Download CIFAR-10-C (optional)
+# This will be downloaded automatically the first time you run the evaluation script.
+python scripts/evaluate_cifar10c_loader.py --data-root ./data
 ```
+
+### Data Downloads
+
+CIFAR-10-C is downloaded automatically by the dataset loader on first use.
