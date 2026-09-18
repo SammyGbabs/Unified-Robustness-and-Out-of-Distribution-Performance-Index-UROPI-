@@ -1,0 +1,28 @@
+{
+  "baseline_model": "Standard_ResNet18",
+  "source": "RobustBench load_model(model_name='Standard', dataset='cifar10', threat_model='Linf')",
+  "seed": 42,
+  "produced_by": "eval_resnet18_v2.ipynb (Colab, T4 GPU)",
+  "notes": "Frozen CIFAR-10-C corruption-error baseline. All models in the Ticket 2.1 evaluation matrix compute mCE relative to THIS model's per-corruption error rates, since no published CIFAR-10-scale AlexNet baseline exists (the classic Hendrycks baseline is ImageNet-C-scale and not comparable). This model's own mCE is therefore 1.0 by construction. Do not edit these values by hand -- if the baseline model is ever re-run, regenerate this file from the new output.",
+  "mean_error_by_corruption": {
+    "gaussian_noise": 0.5297,
+    "shot_noise": 0.4122,
+    "impulse_noise": 0.4470,
+    "defocus_blur": 0.1851,
+    "glass_blur": 0.4900,
+    "motion_blur": 0.2228,
+    "zoom_blur": 0.2440,
+    "snow": 0.1811,
+    "frost": 0.2496,
+    "fog": 0.1121,
+    "brightness": 0.0672,
+    "contrast": 0.1739,
+    "elastic_transform": 0.1622,
+    "pixelate": 0.2802,
+    "jpeg_compression": 0.2244,
+    "speckle_noise": 0.3799,
+    "gaussian_blur": 0.3055,
+    "spatter": 0.1685,
+    "saturate": 0.0828
+  }
+}
