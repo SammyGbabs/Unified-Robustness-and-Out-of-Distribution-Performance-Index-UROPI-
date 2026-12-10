@@ -120,13 +120,15 @@ def ranking_stability_score(
     top_k: int = 3,
     seed: int | None = None,
     clip: bool = False,
+    alpha: Sequence[float] | None = None,
 ) -> Dict[str, float]:
     """Fraction of sampled priority vectors over which each model stays in top-k.
 
-    Priority vectors are sampled uniformly from the 4-simplex via
-    Dirichlet(1, 1, 1, 1). For each sample we rank all models by UROPI and
-    count whether each model lands in the top-k. The returned score per model
-    is the count divided by n_samples and lies in [0, 1].
+    Priority vectors are sampled from Dirichlet(alpha). With the default
+    alpha=(1,1,1,1), sampling is uniform over the 4-simplex. Passing a
+    different alpha lets you test sensitivity to non-uniform priors (e.g.
+    alpha=(3, 0.2, 3, 3) simulates deployments that rarely prioritize the
+    adversarial axis).
 
     Args:
         model_metrics: Mapping of model name to a metrics dict with the four
@@ -138,6 +140,8 @@ def ranking_stability_score(
             of the proposal. Use top_k=1 for the H2 hypothesis check.
         seed: Optional seed for the Dirichlet sampler.
         clip: Forwarded to UROPI score computation. See uropi() for details.
+        alpha: Optional length-4 Dirichlet concentration parameters. Defaults
+            to (1, 1, 1, 1) -- uniform over the 4-simplex.
 
     Returns:
         Mapping from model name to top-k stability fraction in [0, 1].
@@ -151,13 +155,15 @@ def ranking_stability_score(
     if not 1 <= top_k <= num_models:
         raise ValueError(f"top_k must be in [1, {num_models}], got {top_k}.")
 
+    alpha_array = np.ones(4) if alpha is None else np.asarray(alpha, dtype=np.float64)
+    if alpha_array.shape != (4,):
+        raise ValueError(f"alpha must have length 4, got shape {alpha_array.shape}.")
+
     rng = np.random.default_rng(seed)
-    weight_samples = rng.dirichlet(alpha=np.ones(4), size=n_samples)
+    weight_samples = rng.dirichlet(alpha=alpha_array, size=n_samples)
 
     model_names, scores = _score_models_over_samples(model_metrics, weight_samples, clip)
 
-    # For each sample, rank descending: rank 0 = best. argsort of -scores gives
-    # the model index ordering; we then map back to per-model rank positions.
     ranking = np.argsort(-scores, axis=0)
     ranks = np.empty_like(ranking)
     sample_indices = np.arange(scores.shape[1])
